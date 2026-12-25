@@ -1,11 +1,11 @@
 (() => {
-  const KEY = 'slopload.v1';
+  const KEY = 'slopload.v2';
   const VARIANTS = {
-    before: { label: '포팅 전', url: 'before/?engine=three&profile=0' },
-    beforeAll: { label: '포팅 전, 분할 로드 끔', url: 'before/?engine=three&profile=0&progressive=off' },
-    after: { label: '포팅 후', url: 'after/?profile=0' },
+    before: { label: '포팅 전', url: 'before/?engine=three&profile=0&v=2' },
+    beforeAll: { label: '포팅 전, 분할 로드 끔', url: 'before/?engine=three&profile=0&progressive=off&v=2' },
+    after: { label: '포팅 후', url: 'after/?profile=0&v=2' },
   };
-  const ROUNDS = 5;
+  const ROUNDS = 3;
   const REST_MS = 3000; // 기기가 뜨거워져 뒤쪽이 느려지는 것을 줄이려고 사이마다 쉰다
   const $ = (id) => document.getElementById(id);
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -23,7 +23,7 @@
   const median = (v) => { const s = [...v].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const sec = (ms) => (ms / 1000).toFixed(2);
   const COLUMNS = [
-    ['done', '장면이 다 보임'], ['ready', '로딩 화면이 걷힘'], ['tsl', 'TSL 변환'], ['busy', '메인 스레드가 막힌 시간'],
+    ['done', '장면이 다 보임'], ['ready', '로딩 화면이 걷힘'], ['all', '묶음용 셰이더까지 끝'], ['tsl', 'TSL 변환'],
   ];
   const good = (rows, v) => rows.filter((r) => r.v === v && !r.warm && r.why === 'ok' && !r.hidden);
 
@@ -45,7 +45,7 @@
   }
 
   function report(s) {
-    const lines = [`SlopBlog 로딩 측정 (${s.mode === 'first' ? '처음 방문' : '다시 방문'}) ${s.at}`, Object.entries({ ...env, ...(s.env ?? {}) }).map(([k, v]) => `${k}=${v}`).join(' | ')];
+    const lines = [`SlopBlog 로딩 측정 2판 (${s.mode === 'first' ? '처음 방문' : '다시 방문'}) ${s.at}`, Object.entries({ ...env, ...(s.env ?? {}) }).map(([k, v]) => `${k}=${v}`).join(' | ')];
     for (const [v, { label }] of Object.entries(VARIANTS)) {
       const rows = good(s.rows, v);
       if (rows.length) lines.push(`${label} (${rows.length}번): ` + COLUMNS.map(([k, name]) => { const x = rows.map((r) => r[k]).filter((n) => n !== null); return x.length ? `${name} ${sec(median(x))}초 (${sec(Math.min(...x))}~${sec(Math.max(...x))})` : `${name} -`; }).join(', '));
