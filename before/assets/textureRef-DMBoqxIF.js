@@ -1,0 +1,1 @@
+var e=class{label;dimension;isTextureRef=!0;constructor(e,t=`2d`){this.label=e,this.dimension=t}};export{e as t};

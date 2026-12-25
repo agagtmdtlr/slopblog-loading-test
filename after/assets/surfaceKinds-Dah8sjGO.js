@@ -1,0 +1,1 @@
+var e={plain:0,wood:1,planks:2,paper:3,metal:4,plaster:5,fabric:6,stone:7,foliage:8,grass:9,glass:10,clay:11,bark:12,plastic:13,glossyPlastic:14};export{e as t};

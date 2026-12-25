@@ -1,0 +1,1 @@
+import{Is as e}from"./three.core-Cxj327ij.js";var t={value:new e(0,1,1)},n={value:1},r={aces:0,agx:1,none:2};export{n,r,t};

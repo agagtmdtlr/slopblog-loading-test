@@ -1,0 +1,1 @@
+var e=class{make;gpu=null;value=null;constructor(e){this.make=e}get(e){return this.gpu===e&&this.value||(this.release(),this.gpu=e,this.value=this.make(e)),this.value}release(){this.value?.destroy(),this.value=null,this.gpu=null}};export{e as t};

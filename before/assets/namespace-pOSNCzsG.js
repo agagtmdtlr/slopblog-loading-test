@@ -1,0 +1,1 @@
+var e=`loadtest-before`;function t(t,n=e){if(!n)return t;let r=`gameblog.`;return t.startsWith(r)?`${r}@${n}.${t.slice(9)}`:`@${n}.${t}`}function n(t,n=e){return n?`${t}@${n}`:t}export{t as n,n as t};

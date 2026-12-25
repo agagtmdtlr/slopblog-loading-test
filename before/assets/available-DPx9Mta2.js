@@ -1,0 +1,1 @@
+function e(){return typeof navigator<`u`&&`gpu`in navigator&&navigator.gpu!==void 0}export{e as t};

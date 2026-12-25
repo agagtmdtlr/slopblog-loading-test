@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta name="robots" content="noindex" />
+    <script src="../probe.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="3D 장면을 걷고 미니 게임을 하며 보는 블로그" />
+    <title>Slop Blog</title>
+    <link rel="icon" href="data:," />
+    <!-- 리소스 저장소(R2, assets/manifest.json의 baseUrl). 주소를 바꾸면 여기도 바꾼다 -->
+    <link rel="preconnect" href="https://pub-07564ce795cf473887f32e5777e9ccee.r2.dev" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DvFcPQuT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/params-Ckn0l4yJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/assetUrl-wzW44LMH.js">
+    <link rel="modulepreload" crossorigin href="./assets/namespace-BDzezyBw.js">
+    <link rel="modulepreload" crossorigin href="./assets/debugControls-B9xCuUJM.js">
+    <link rel="modulepreload" crossorigin href="./assets/version-BIaFY73E.js">
+    <link rel="modulepreload" crossorigin href="./assets/profiler-DG9j4yF0.js">
+    <link rel="modulepreload" crossorigin href="./assets/paintJobs-X1bmfrRo.js">
+    <link rel="modulepreload" crossorigin href="./assets/homeResources-CDO3mrWy.js">
+    <link rel="modulepreload" crossorigin href="./assets/contentFrame-ca_rVfNe.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DclECHGd.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B9Y3c-Md.css">
+  </head>
+  <body>
+    <main id="home" hidden></main>
+
+    <canvas id="game" tabindex="-1" aria-label="캐릭터를 조작하는 3D 공간"></canvas>
+
+    <div id="screen">
+      <div class="screen-card">
+        <h1 id="screen-title">불러오는 중</h1>
+        <p id="screen-message"></p>
+        <dl id="screen-controls" hidden>
+          <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+          <dd>걷기</dd>
+          <dt><kbd>마우스</kbd></dt>
+          <dd>시점 돌리기</dd>
+          <dt><kbd>Esc</kbd></dt>
+          <dd>일시 정지</dd>
+        </dl>
+        <button id="screen-action" type="button" hidden></button>
+        <a id="screen-home" href="./">메인으로</a>
+      </div>
+    </div>
+
+  </body>
+</html>

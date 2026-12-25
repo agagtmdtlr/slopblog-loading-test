@@ -1,0 +1,1 @@
+var e=`aLocalPos`,t=`aLocalNormal`;export{e as n,t};

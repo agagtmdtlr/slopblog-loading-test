@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SlopBlog 로딩 측정</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--line:#8884;--dim:#777;--go:#1f6feb}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p{margin:6px 0}.dim{color:var(--dim);font-size:14px}
+button{font:600 16px system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:none;color:inherit;width:100%;margin:6px 0}
+button.go{background:var(--go);border-color:var(--go);color:#fff}
+.row{display:flex;gap:8px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}
+td small{display:block;color:var(--dim)}
+.warn{border:1px solid #d29922;border-radius:10px;padding:10px 12px;margin:10px 0}
+#count{font-size:28px;font-weight:700;margin:24px 0 4px}
+textarea{width:100%;height:120px;font:12px ui-monospace,monospace}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>SlopBlog 로딩 측정</h1>
+<p class="dim">WebGPU 포팅 직전과 직후의 메인 페이지를 같은 기기에서 번갈아 열어 잽니다.</p>
+<div id="env" class="dim"></div>
+<div id="nogpu" class="warn" hidden>이 브라우저에는 WebGPU가 없어요. 포팅 후 버전이 그려지지 않으니 여기서는 비교할 수 없어요.</div>
+
+<section id="run" hidden>
+  <p id="count"></p>
+  <p>저절로 넘어갑니다. 화면을 만지거나 다른 앱으로 가지 마세요.</p>
+  <button id="stop">멈추기</button>
+</section>
+
+<section id="home" hidden>
+  <h2>1. 다시 방문할 때 (주 측정)</h2>
+  <p>한 번 누르면 18번을 저절로 열고 닫습니다. 처음 3번은 준비 운동이라 결과에서 뺍니다.</p>
+  <button class="go" id="start">측정 시작</button>
+  <h2>2. 처음 방문할 때 (선택)</h2>
+  <p>시크릿 탭에서 이 페이지를 열고 하나만 누르세요. 결과를 복사한 뒤 시크릿 탭을 모두 닫고, 다시 열어 다른 쪽을 누릅니다.</p>
+  <div class="row"><button data-first="before">포팅 전 1번</button><button data-first="after">포팅 후 1번</button></div>
+</section>
+
+<section id="result" hidden>
+  <h2>결과</h2>
+  <p class="dim" id="note"></p>
+  <div class="wrap"><table id="table"></table></div>
+  <p class="dim">초 단위 가운뎃값, 아래 작은 글씨는 가장 빠른 값과 느린 값입니다.</p>
+  <button class="go" id="copy">결과 복사</button>
+  <textarea id="text" readonly></textarea>
+  <button id="clear">결과 지우기</button>
+</section>
+<script src="runner.js"></script>
+</body>
+</html>
